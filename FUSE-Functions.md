@@ -1,3 +1,5 @@
+# Introduction
+
 FUSE (Filesystem in Userspace) is used as an interface to export our Cabinet peer-to-peer filesystem to the Linux kernel. This filesystem is able to perform the following commands:
 1. Read the contents of a directory using `ls`
 2. Move to another directory using `cd`
@@ -6,6 +8,8 @@ FUSE (Filesystem in Userspace) is used as an interface to export our Cabinet pee
 5. Read and write into files using `echo` and `cat`
 6. Remove files and directories `rm`
 7. Rename files 
+
+# Fuse operations
 
 Cabinet uses [fuse_operations()](http://libfuse.github.io/doxygen/structfuse__operations.html) as the filesystem operations from [libfuse](https://github.com/libfuse/libfuse). In order to make our distributed hash table communicate with our filesystem, we FUSE functions, and from within called the appropriate dht functions. The FUSE functions used to implement the Cabinet filesystem are: 
 
@@ -20,5 +24,7 @@ Cabinet uses [fuse_operations()](http://libfuse.github.io/doxygen/structfuse__op
 9. `p2prename`: This function renames a file. 
 
 The wiki page for the corresponding dht functions for the above FUSE functions can be found [here](https://github.com/harini-venkatesan/Cabinet/wiki/DHT-Functions). These functions are defined in [`p2p.cpp`](https://github.com/harini-venkatesan/Cabinet/blob/test-fuse/p2p.cpp). 
+
+# Fuse C++14 Dispatcher
 
 Since libfuse is built using C and our filesystem is built on C++14, a [fuseDispatcher](http://www.circlesoft.com/fusecpp.h) was used for compiler translation. 
