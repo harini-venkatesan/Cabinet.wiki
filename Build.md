@@ -1,6 +1,6 @@
 ## Build instructions
 
-To build Cabinet peer to peer filesystem, make sure Docker is installed in your computer. Docker can be installed based on the instructions here: [https://docs.docker.com/install](https://docs.docker.com/install/) based on your OS. 
+To build Cabinet peer to peer filesystem, make sure Docker is installed in your computer. Docker can be installed based on your OS as provided by the instructions here: [https://docs.docker.com/install](https://docs.docker.com/install/) 
 
 Once Docker is installed, open a terminal and clone the Cabinet repository by running: 
 
@@ -11,18 +11,17 @@ From inside the directory, run
 
 `sudo docker build -t cabinet .`
 
-Building the image will take around 5 minutes since Cabinet requires libfuse and openDHT, and installing the two frameworks takes some time. Once it has been built, you will see a series of letters and numbers following `Successfully built`. For instance, after running the build command, if you see `Successfully built b7960a69258c
-`, the series of number and letters is your docker image. 
+Building the image will take around 5 minutes since Cabinet requires libfuse and openDHT, and installing the two frameworks takes some time. Once it has been built, you will see a series of letters and numbers following `Successfully built`. For instance, after running the build command, if you see `Successfully built b7960a69258c`, the series of number and letters is your docker image. 
 
 ## Run instructions
 
-Before, running let us set up a bootstrap node for the DHT as follows: 
+Before running, set up a bootstrap node for the DHT as follows: 
 
 `sudo docker run -d -p4222:4222/udp aberaud/opendht dhtnode -b bootstrap.jami.net -p 4222 -s`
 
 This sets up port 4222 on `bootstrap.jami.net` as our bootstrapped node. 
 
-Now that the boostrapped node is running on a docker container, test to make sure it is created by running
+Now that the boostrapped node is running on a docker container, test to make sure it is created by running:
 
 `sudo docker ps -a`
 
@@ -59,7 +58,7 @@ The log of actions inside dht can be seen in the terminal that is running the fi
 
 ## Stop docker container
 
-In order to stop the docker container from running, run: 
+In order to stop the docker container from running: 
 
 `sudo docker stop cabinet_p2p`
 
