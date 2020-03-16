@@ -2,7 +2,7 @@ Welcome to the Cabinet wiki!
 
 # Introduction
 
-Cabinet is a C++14 structured peer-to-peer filesystem that uses libfuse and openDHT.  
+Cabinet is a C++14 structured peer-to-peer filesystem that uses libfuse and OpenDHT.  
 
 # Documentation
 
@@ -20,5 +20,12 @@ Our objective is to create a structured peer-to-peer filesystem using OpenDHT an
 
 # References
 
-* [libfuse](https://github.com/libfuse/libfuse) 
-* [openDHT](https://github.com/savoirfairelinux/opendht).
+* [libfuse](https://github.com/libfuse/libfuse)
+> FUSE (Filesystem in Userspace) is an interface for userspace programs to export a filesystem to the Linux kernel. The FUSE project consists of two components: the fuse kernel module (maintained in the regular kernel repositories) and the libfuse userspace library (maintained in this repository). libfuse provides the reference implementation for communicating with the FUSE kernel module.
+
+* [OpenDHT](https://github.com/savoirfairelinux/opendht).
+> A lightweight C++14 Distributed Hash Table implementation. OpenDHT provides an easy to use distributed in-memory data store. Every node in the network can read and write values to the store. Values are distributed over the network, with redundancy.
+
+* [FUSE Example](https://github.com/Aveek-Saha/FUSE-Filesystem)
+
+A FUSE filesystem that uses a binary file, by Aveek Saha.
