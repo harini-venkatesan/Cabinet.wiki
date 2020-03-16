@@ -80,7 +80,3 @@ Compile and run the code using the instructions given above in both the terminal
 In order to stop the docker container from running: 
 
 `sudo docker stop cabinet_p2p`
-
-In order to unmount a filesystem, run: 
-
-`umount files`
