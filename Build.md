@@ -54,9 +54,9 @@ The log of actions inside dht can be seen in the terminal that is running the fi
 
 To test our filesystem across multiple computers, we use different docker containers on a network. To do so, make sure the image we built earlier is running on different containers. For instance: 
 
-`sudo docker run --privileged --name cabinet1 b7960a69258c` and `sudo docker run --privileged --name cabinet2 b7960a69258c`
+`sudo docker run --privileged --name cabinet1 b7960a69258c` and `sudo docker run --privileged --name cabinet2 b7960a69258c` in two separate terminals. 
 
-Now, to create a docker network: 
+Let the docker containers run in the background. Open a new terminal. Now, to create a docker network: 
 
 `sudo docker network create p2pnetwork`
 
