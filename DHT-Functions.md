@@ -8,7 +8,9 @@ The DHT functions can be perceived as a black box for FUSE. This DHT black box o
 * **`dht_create(path_name)`** creates a file with `path_name`
 * **`dht_mkdir(path_name)`** creates a directory with `path_name`
 * **`dht_remove(path_name)`** removes file or directory at `path_name`
+* **`dht_rename(path_from, path_to)`** rename `path_from` to `path_to` (Currently only works on files, not directories)
 * **`dht_read(path_name)`** returns the content of file `path_name`
+* **`dht_write(path_name. content)`** Append `content` to file `path_name`
 * **`dht_readdir(path_name)`** returns all files and directories in `path_name`
 
 ## auxiliary_dht_functions.h
