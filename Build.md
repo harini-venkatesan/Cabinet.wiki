@@ -41,20 +41,39 @@ While the image is running on the background, open another terminal
 
 This opens a bash terminal within our docker image. If you run `ls` you should see all the files in the working directory of the docker container. 
 
-To mount the filesystem, first create a directory to set as the root of our filesystem by running `mkdir root_file`.
+To mount the filesystem, first create a directory to set as the root of our filesystem by running `mkdir p2p_root`.
 
 Then, to compile our code, run 
 ``g++ p2p.cpp -std=c++14 -o p2p `pkg-config fuse --cflags --libs` -lopendht -lgnutls``
 
-To run, `./p2p -f files`
-
-To see the filesystem work across multiple docker containers, open two other terminals, and in both run:
-
-`sudo docker exec -it cabinet_p2p /bin/bash`
-
-Once inside the docker container, `cd files` and run any of the commands that can be run within the filesystem as shown in the FUSE functions wiki: https://github.com/harini-venkatesan/Cabinet/wiki/FUSE-Functions
+To run, `./p2p -f p2p_root`
 
 The log of actions inside dht can be seen in the terminal that is running the filesystem. 
+
+### Test peer-to-peer system on a network
+
+To test our filesystem across multiple computers, we use different docker containers on a network. To do so, make sure the image we built earlier is running on different containers. For instance: 
+
+`sudo docker run --privileged --name cabinet1 b7960a69258c` and `sudo docker run --privileged --name cabinet2 b7960a69258c`
+
+Now, to create a docker network: 
+
+`sudo docker network create p2pnetwork`
+
+After that connects, add the containers to the network:
+
+`sudo docker network connect p2pnetwork cabinet1`
+
+`sudo docker network connect p2pnetwork cabinet2`
+
+You can inspect by running `sudo docker network inspect p2pnetwork` and see if the containers are part of the network. 
+
+Now run both the containers in two separate terminals:
+
+`sudo docker exec -it cabinet1 /bin/bash`
+`sudo docker exec -it cabinet2 /bin/bash`
+
+Compile and run the code using the instructions given above in both the terminals. You can now run all the commands across both the containers. 
 
 ## Stop docker container
 
