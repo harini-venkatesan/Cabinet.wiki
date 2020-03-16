@@ -50,6 +50,8 @@ To run, `./p2p -f p2p_root`
 
 The log of actions inside dht can be seen in the terminal that is running the filesystem. 
 
+Now, open a new terminal and run the docker image, then cd into p2p_root to perform p2p filesystem instructions. 
+
 ### Test peer-to-peer system on a network
 
 To test our filesystem across multiple computers, we use different docker containers on a network. To do so, make sure the image we built earlier is running on different containers. For instance: 
