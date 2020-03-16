@@ -2,7 +2,7 @@ Welcome to the Cabinet wiki!
 
 # Introduction
 
-Cabinet is a C++14 structured peer-to-peer filesystem that uses [libfuse](https://github.com/libfuse/libfuse) and [openDHT](https://github.com/savoirfairelinux/opendht). 
+Cabinet is a C++14 structured peer-to-peer filesystem that uses libfuse and openDHT.  
 
 # Documentation
 
@@ -17,3 +17,8 @@ Our objective is to create a structured peer-to-peer filesystem using OpenDHT an
 
 * Scalability: the more users the better the system performs.
 * Decentralization: Users are free to join and leave the network with little repercussions. Additionally, there is no single point of failure and no overarching data authority.
+
+# References
+
+* [libfuse](https://github.com/libfuse/libfuse) 
+* [openDHT](https://github.com/savoirfairelinux/opendht).
